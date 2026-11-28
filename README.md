@@ -31,7 +31,7 @@ No environment variables, server functions, or redirects are needed.
 vicuna-landing/
 ├── index.html          # all page content and sections
 ├── styles.css          # design system, layout, light/dark themes, responsive rules
-├── script.js           # copy buttons, install tabs, scroll spy, footer year
+├── script.js           # copy buttons, scroll spy, footer year
 ├── assets/             # screenshots and app icon
 │   ├── logo.png
 │   ├── favicon-32.png
@@ -55,7 +55,7 @@ vicuna-landing/
 - Hero with a copyable terminal block, a macOS &amp; Linux / Windows segmented toggle, two CTAs, supported-harness chips, and a browser-chrome frame around the app screenshot.
 - Eight feature cards, one per product screenshot.
 - CSS-drawn architecture diagram: desktop app ↔ private Tailscale mesh ↔ server running harnesses, with Telegram/Discord bridges.
-- Install tabs for macOS, Windows, Linux, and the headless CLI, using the same near-black command block as the hero. All download buttons point at `https://github.com/anslwy/vicuna/releases/latest`.
+- Download .dmg, .exe and .deb buttons sit directly under the hero install command; all point at `https://github.com/anslwy/vicuna/releases/latest`.
 - Light and dark palettes selected automatically with `prefers-color-scheme`; no theme toggle or flash of the wrong theme.
 - Responsive down to 390 px wide; motion is reduced when `prefers-reduced-motion` is set.
 
@@ -69,7 +69,7 @@ Screenshots and the icon are copied from the Vicuna repository at `docs/assets/*
 - Checked all 10 external links (GitHub repo, releases, issues, license, raw installers, Google Fonts CSS): every one returned HTTP 200.
 - Parsed `index.html` with a strict tag-balance checker: no mismatched or unclosed tags, no duplicate IDs, no missing `alt` text or image dimensions, no missing anchor targets.
 - Loaded the page in Chromium at 1280×900 and 390×844: all 11 images loaded, no horizontal overflow, no console errors, and no failed requests.
-- Exercised all four install tabs and both hero platform states; clipboard copy matched the displayed command in each state (prompt character excluded).
+- Exercised both hero platform states; clipboard copy matched the displayed command in each state (prompt character excluded).
 - Verified `prefers-color-scheme: dark` switches the page to the warm dark palette.
 
 Screenshots in `qa/`:
