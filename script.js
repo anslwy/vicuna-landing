@@ -88,6 +88,12 @@
         prompt: ">",
         script: "https://raw.githubusercontent.com/anslwy/vicuna/main/install.ps1",
         label: "Copy Windows install command"
+      },
+      server: {
+        command: "curl -fsSL https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh | sh",
+        prompt: "$",
+        script: "https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh",
+        label: "Copy headless server install command"
       }
     };
 
