@@ -71,6 +71,61 @@
     });
   });
 
+  /* ---------- Hero install platform toggle ---------- */
+
+  const installToggle = document.querySelector("[data-install-toggle]");
+
+  if (installToggle) {
+    const installs = {
+      unix: {
+        command: "curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh",
+        prompt: "$",
+        script: "https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh",
+        label: "Copy macOS and Linux install command"
+      },
+      windows: {
+        command: "irm https://raw.githubusercontent.com/anslwy/vicuna/main/install.ps1 | iex",
+        prompt: ">",
+        script: "https://raw.githubusercontent.com/anslwy/vicuna/main/install.ps1",
+        label: "Copy Windows install command"
+      }
+    };
+
+    const heroCommand = document.getElementById("hero-command");
+    const heroPrompt = document.getElementById("hero-prompt");
+    const heroCopy = document.getElementById("hero-copy");
+    const heroScript = document.getElementById("hero-script-link");
+    const platformButtons = Array.prototype.slice.call(installToggle.querySelectorAll("[data-platform]"));
+
+    function selectPlatform(key) {
+      const install = installs[key];
+      if (!install) return;
+
+      platformButtons.forEach(function (button) {
+        const active = button.getAttribute("data-platform") === key;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      if (heroCommand) heroCommand.textContent = install.command;
+      if (heroPrompt) heroPrompt.textContent = install.prompt;
+
+      if (heroCopy) {
+        heroCopy.setAttribute("data-copy", install.command);
+        heroCopy.setAttribute("aria-label", install.label);
+        heroCopy.classList.remove("is-copied");
+      }
+
+      if (heroScript) heroScript.href = install.script;
+    }
+
+    platformButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        selectPlatform(button.getAttribute("data-platform"));
+      });
+    });
+  }
+
   /* ---------- Install tabs ---------- */
 
   const tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));

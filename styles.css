@@ -21,10 +21,8 @@
   --btn-bg: #221c17;
   --btn-ink: #fff8ee;
   --code-bg: #1d1915;
-  --code-head: #28221c;
   --code-ink: #f4eadb;
   --code-muted: #a99a87;
-  --code-comment: #8f8170;
   --dot: rgba(78, 60, 42, 0.14);
   --ring: rgba(217, 83, 15, 0.4);
   --shadow-sm: 0 1px 2px rgba(52, 38, 24, 0.05), 0 6px 18px rgba(52, 38, 24, 0.05);
@@ -56,10 +54,8 @@
     --btn-bg: #f4ece0;
     --btn-ink: #1b1611;
     --code-bg: #100d0a;
-    --code-head: #1a1511;
     --code-ink: #f4eadb;
     --code-muted: #a99a87;
-    --code-comment: #8a7c6b;
     --dot: rgba(255, 219, 180, 0.11);
     --ring: rgba(255, 138, 74, 0.45);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.22);
@@ -454,49 +450,135 @@ h1 {
   color: var(--ink-soft);
 }
 
-.install-inline {
-  max-width: 548px;
+/* ---------- Terminal command block ---------- */
+
+.installer {
+  max-width: 580px;
   margin-top: 27px;
 }
 
-.code-line {
+.cmd {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 10px 10px 15px;
-  border: 1px solid #352b23;
-  border-radius: 12px;
-  background: var(--code-bg);
-  color: var(--code-ink);
-  box-shadow: 0 12px 26px -18px rgba(34, 28, 23, 0.8);
+  align-items: stretch;
+  background: #0b0b0b;
+  color: #f5f5f5;
+  clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
 }
 
-.code-line .prompt {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  flex: none;
-}
-
-.code-line code {
+.cmd-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 7px;
   min-width: 0;
+  padding: 18px 18px 18px 20px;
+}
+
+.cmd-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cmd-prompt {
+  flex: none;
+  color: #ff8a4a;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.cmd-text {
+  min-width: 0;
+  color: #f7f7f7;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-size: 0.74rem;
-  line-height: 1.7;
 }
 
-.install-note {
-  margin: 9px 0 0;
+.copy-btn.cmd-copy {
+  flex: none;
+  align-self: stretch;
+  justify-content: center;
+  width: 58px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0;
+  background: transparent;
+  color: #cfcfcf;
+}
+
+.copy-btn.cmd-copy:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.copy-btn.cmd-copy:focus-visible {
+  outline-offset: -4px;
+}
+
+.copy-btn.cmd-copy svg {
+  width: 18px;
+  height: 18px;
+}
+
+.installer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 12px;
+}
+
+.seg {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+}
+
+.seg-btn {
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.seg-btn:hover {
+  color: var(--ink);
+}
+
+.seg-btn.is-active {
+  background: #0b0b0b;
+  color: #fff;
+}
+
+.script-link {
   color: var(--faint);
-  font-size: 0.77rem;
+  font-size: 0.76rem;
+  white-space: nowrap;
 }
 
-.install-note a {
-  color: var(--accent-text);
+.script-link:hover {
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 
 .hero-actions {
@@ -1296,49 +1378,6 @@ h2 {
   color: var(--accent-text);
 }
 
-.code-card {
-  overflow: hidden;
-  border: 1px solid #352b23;
-  border-radius: 13px;
-  background: var(--code-bg);
-  box-shadow: 0 18px 40px -30px rgba(34, 28, 23, 0.9);
-}
-
-.code-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 10px 8px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: var(--code-head);
-  color: var(--code-muted);
-  font-family: var(--font-mono);
-  font-size: 0.57rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.code-card pre {
-  margin: 0;
-  padding: 18px;
-  color: var(--code-ink);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.75;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  tab-size: 2;
-}
-
-.code-card code {
-  font-size: inherit;
-}
-
-.code-card .c {
-  color: var(--code-comment);
-}
-
 .copy-btn {
   display: inline-flex;
   align-items: center;
@@ -1383,21 +1422,6 @@ h2 {
 
 .copy-btn.is-copied .i-check {
   display: block;
-}
-
-.copy-btn-dark {
-  flex: none;
-  align-self: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  justify-content: center;
-  border-color: rgba(255, 255, 255, 0.13);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.copy-btn-dark .copy-label {
-  display: none;
 }
 
 .install-foot {
@@ -1790,12 +1814,25 @@ h2 {
     padding: 7px 10px;
   }
 
-  .code-line {
-    padding-left: 12px;
+  .cmd-body {
+    padding: 15px 14px 15px 15px;
   }
 
-  .code-line code {
-    font-size: 0.69rem;
+  .cmd-text {
+    font-size: 0.78rem;
+  }
+
+  .copy-btn.cmd-copy {
+    width: 46px;
+  }
+
+  .installer-foot {
+    gap: 9px 12px;
+  }
+
+  .seg-btn {
+    padding: 6px 10px;
+    font-size: 0.72rem;
   }
 
   .hero-actions {
@@ -1823,11 +1860,6 @@ h2 {
   .tab-panel {
     padding: 18px;
     border-radius: 18px;
-  }
-
-  .code-card pre {
-    padding: 14px;
-    font-size: 0.69rem;
   }
 
   .footer-grid {

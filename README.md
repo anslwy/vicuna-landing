@@ -52,10 +52,10 @@ vicuna-landing/
 
 - Warm off-white canvas with an orange accent taken from the Vicuna app icon.
 - Sticky nav with version pill, anchor links, and a GitHub star button.
-- Hero with a highlighted copyable install command, two CTAs, supported-harness chips, and a browser-chrome frame around the app screenshot.
+- Hero with a copyable terminal block, a macOS &amp; Linux / Windows segmented toggle, two CTAs, supported-harness chips, and a browser-chrome frame around the app screenshot.
 - Eight feature cards, one per product screenshot.
 - CSS-drawn architecture diagram: desktop app ↔ private Tailscale mesh ↔ server running harnesses, with Telegram/Discord bridges.
-- Install tabs for macOS, Windows, Linux, and the headless CLI. All download buttons point at `https://github.com/anslwy/vicuna/releases/latest`.
+- Install tabs for macOS, Windows, Linux, and the headless CLI, using the same near-black command block as the hero. All download buttons point at `https://github.com/anslwy/vicuna/releases/latest`.
 - Light and dark palettes selected automatically with `prefers-color-scheme`; no theme toggle or flash of the wrong theme.
 - Responsive down to 390 px wide; motion is reduced when `prefers-reduced-motion` is set.
 
@@ -66,16 +66,17 @@ Screenshots and the icon are copied from the Vicuna repository at `docs/assets/*
 ## Checks performed
 
 - Served with `python3 -m http.server 8787` and crawled all 13 local `src`/`href` targets: every one returned HTTP 200.
-- Checked all 11 external links (GitHub repo, releases, issues, license, signing policy, raw installers, Google Fonts CSS): every one returned HTTP 200.
+- Checked all 10 external links (GitHub repo, releases, issues, license, raw installers, Google Fonts CSS): every one returned HTTP 200.
 - Parsed `index.html` with a strict tag-balance checker: no mismatched or unclosed tags, no duplicate IDs, no missing `alt` text or image dimensions, no missing anchor targets.
 - Loaded the page in Chromium at 1280×900 and 390×844: all 11 images loaded, no horizontal overflow, no console errors, and no failed requests.
-- Exercised all four install tabs and the clipboard copy button; the copied CLI text matched the displayed commands.
+- Exercised all four install tabs and both hero platform states; clipboard copy matched the displayed command in each state (prompt character excluded).
 - Verified `prefers-color-scheme: dark` switches the page to the warm dark palette.
 
 Screenshots in `qa/`:
 
 - `desktop-1280x900.png` — required desktop view
 - `mobile-390x844.png` — required phone view
+- `desktop-windows-1280x900.png` — hero toggle in the Windows state
 - `desktop-dark-1280x900.png` — dark-mode check
 - `mobile-features-390x844.png`, `mobile-how-390x844.png`, `mobile-install-390x844.png` — section checks
 

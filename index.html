@@ -53,18 +53,27 @@
 
           <p class="lede">Vicuna is a desktop app and headless server for the agent CLIs you already use. Run Claude Code, Codex, Antigravity, OpenCode, <code>fx</code>, and <code>pi</code> side by side — on your laptop or your own server.</p>
 
-          <div class="install-inline">
-            <div class="code-line">
-              <span class="prompt" aria-hidden="true">$</span>
-              <code id="hero-command">curl -fsSL https://raw.githubusercontent.com/<wbr>anslwy/vicuna/main/<wbr>install.sh&nbsp;|&nbsp;sh</code>
-              <button class="copy-btn copy-btn-dark" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh" aria-label="Copy install command">
-                <svg class="i-copy" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-                <svg class="i-check" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-                <span class="copy-label">Copy</span>
+          <div class="installer">
+            <div class="cmd">
+              <div class="cmd-body">
+                <div class="cmd-line">
+                  <span class="cmd-prompt" id="hero-prompt" aria-hidden="true">$</span>
+                  <code class="cmd-text" id="hero-command">curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh</code>
+                </div>
+              </div>
+              <button class="copy-btn cmd-copy" id="hero-copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh" aria-label="Copy macOS and Linux install command">
+                <svg class="i-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <svg class="i-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
               </button>
             </div>
+            <div class="installer-foot">
+              <div class="seg" role="group" aria-label="Install platform" data-install-toggle>
+                <button class="seg-btn is-active" type="button" data-platform="unix" aria-pressed="true">macOS &amp; Linux</button>
+                <button class="seg-btn" type="button" data-platform="windows" aria-pressed="false">Windows</button>
+              </div>
+              <a class="script-link" id="hero-script-link" href="https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh" target="_blank" rel="noopener">View install script <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <p class="install-note">One command for macOS &amp; Linux. <a href="#install">Windows and other options ↓</a></p>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://github.com/anslwy/vicuna/releases/latest" target="_blank" rel="noopener">
@@ -121,8 +130,6 @@
       <div class="wrap">
         <ul class="hero-meta">
           <li>Apache-2.0</li>
-          <li>Apple notarized</li>
-          <li>SignPath signed</li>
           <li>No cloud relay</li>
           <li>Sessions keep running</li>
         </ul>
@@ -285,7 +292,7 @@
         <ol class="steps">
           <li class="step">
             <span class="step-num">1</span>
-            <div><h4>Install the app</h4><p>Grab the signed macOS dmg, Windows exe, or Linux AppImage/deb.</p></div>
+            <div><h4>Install the app</h4><p>Grab the macOS dmg, Windows exe, or Linux AppImage/deb.</p></div>
           </li>
           <li class="step">
             <span class="step-num">2</span>
@@ -306,7 +313,7 @@
             <p class="section-label"><span>03</span>Install</p>
             <h2>Install once. Work from <span class="accent">anywhere</span>.</h2>
           </div>
-          <p class="section-sub">Signed desktop builds for macOS, Windows, and Linux — plus a headless CLI for your own server. Every download lives on the latest release.</p>
+          <p class="section-sub">Desktop builds for macOS, Windows, and Linux — plus a headless CLI for your own server. Every download lives on the latest release.</p>
         </header>
 
         <div class="tabs" role="tablist" aria-label="Install platform">
@@ -321,22 +328,22 @@
             <div class="panel-grid">
               <div class="panel-copy">
                 <p class="panel-kicker">macOS · Apple silicon &amp; Intel</p>
-                <h3>Signed, notarized, ready.</h3>
-                <p>Download the <code>.dmg</code>, or install the app and CLI together with one command. macOS builds are Apple Developer ID signed and notarized.</p>
+                <h3>App and CLI in one go.</h3>
+                <p>Download the <code>.dmg</code>, or install the app and CLI together with one command.</p>
                 <a class="btn btn-primary" href="https://github.com/anslwy/vicuna/releases/latest" target="_blank" rel="noopener">Download .dmg</a>
                 <p class="fine">Latest release: <a href="https://github.com/anslwy/vicuna/releases/latest" target="_blank" rel="noopener">github.com/anslwy/vicuna/releases</a></p>
               </div>
-              <div class="code-card">
-                <div class="code-head">
-                  <span>terminal · zsh</span>
-                  <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh" aria-label="Copy macOS install command">
-                    <svg class="i-copy" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-                    <svg class="i-check" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-                    <span class="copy-label">Copy</span>
-                  </button>
+              <div class="cmd">
+                <div class="cmd-body">
+                  <div class="cmd-line">
+                    <span class="cmd-prompt" aria-hidden="true">$</span>
+                    <code class="cmd-text">curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh</code>
+                  </div>
                 </div>
-                <pre><code><span class="c"># install the app + CLI</span>
-curl -fsSL https://raw.githubusercontent.com/<wbr>anslwy/vicuna/main/<wbr>install.sh&nbsp;|&nbsp;sh</code></pre>
+                <button class="copy-btn cmd-copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh" aria-label="Copy macOS install command">
+                  <svg class="i-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  <svg class="i-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -345,22 +352,22 @@ curl -fsSL https://raw.githubusercontent.com/<wbr>anslwy/vicuna/main/<wbr>instal
             <div class="panel-grid">
               <div class="panel-copy">
                 <p class="panel-kicker">Windows · x64</p>
-                <h3>Authenticode signed.</h3>
-                <p>Download the <code>.exe</code> installer, or run the PowerShell one-liner. Windows builds are Authenticode signed via SignPath.</p>
+                <h3>One line in PowerShell.</h3>
+                <p>Download the <code>.exe</code> installer, or run the PowerShell one-liner.</p>
                 <a class="btn btn-primary" href="https://github.com/anslwy/vicuna/releases/latest" target="_blank" rel="noopener">Download .exe</a>
                 <p class="fine">Latest release: <a href="https://github.com/anslwy/vicuna/releases/latest" target="_blank" rel="noopener">github.com/anslwy/vicuna/releases</a></p>
               </div>
-              <div class="code-card">
-                <div class="code-head">
-                  <span>powershell</span>
-                  <button class="copy-btn" type="button" data-copy="irm https://raw.githubusercontent.com/anslwy/vicuna/main/install.ps1 | iex" aria-label="Copy Windows install command">
-                    <svg class="i-copy" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-                    <svg class="i-check" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-                    <span class="copy-label">Copy</span>
-                  </button>
+              <div class="cmd">
+                <div class="cmd-body">
+                  <div class="cmd-line">
+                    <span class="cmd-prompt" aria-hidden="true">&gt;</span>
+                    <code class="cmd-text">irm https://raw.githubusercontent.com/anslwy/vicuna/main/install.ps1 | iex</code>
+                  </div>
                 </div>
-                <pre><code><span class="c"># install with PowerShell</span>
-irm https://raw.githubusercontent.com/<wbr>anslwy/vicuna/main/<wbr>install.ps1&nbsp;|&nbsp;iex</code></pre>
+                <button class="copy-btn cmd-copy" type="button" data-copy="irm https://raw.githubusercontent.com/anslwy/vicuna/main/install.ps1 | iex" aria-label="Copy Windows install command">
+                  <svg class="i-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  <svg class="i-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -374,17 +381,17 @@ irm https://raw.githubusercontent.com/<wbr>anslwy/vicuna/main/<wbr>install.ps1&n
                 <a class="btn btn-primary" href="https://github.com/anslwy/vicuna/releases/latest" target="_blank" rel="noopener">Download for Linux</a>
                 <p class="fine">x86_64 builds · <a href="https://github.com/anslwy/vicuna/releases/latest" target="_blank" rel="noopener">all release assets</a></p>
               </div>
-              <div class="code-card">
-                <div class="code-head">
-                  <span>terminal · bash</span>
-                  <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh" aria-label="Copy Linux install command">
-                    <svg class="i-copy" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-                    <svg class="i-check" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-                    <span class="copy-label">Copy</span>
-                  </button>
+              <div class="cmd">
+                <div class="cmd-body">
+                  <div class="cmd-line">
+                    <span class="cmd-prompt" aria-hidden="true">$</span>
+                    <code class="cmd-text">curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh</code>
+                  </div>
                 </div>
-                <pre><code><span class="c"># install the app + CLI</span>
-curl -fsSL https://raw.githubusercontent.com/<wbr>anslwy/vicuna/main/<wbr>install.sh&nbsp;|&nbsp;sh</code></pre>
+                <button class="copy-btn cmd-copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh" aria-label="Copy Linux install command">
+                  <svg class="i-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  <svg class="i-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -398,21 +405,22 @@ curl -fsSL https://raw.githubusercontent.com/<wbr>anslwy/vicuna/main/<wbr>instal
                 <a class="btn btn-primary" href="https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh" target="_blank" rel="noopener">Get install-cli.sh</a>
                 <p class="fine">Checksum-verified upgrades · <code>vicuna upgrade</code></p>
               </div>
-              <div class="code-card">
-                <div class="code-head">
-                  <span>terminal · bash</span>
-                  <button class="copy-btn" type="button" data-copy="curl -fsSL https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh | sh
-vicuna serve --tailscale" aria-label="Copy headless server install commands">
-                    <svg class="i-copy" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-                    <svg class="i-check" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-                    <span class="copy-label">Copy</span>
-                  </button>
+              <div class="cmd">
+                <div class="cmd-body">
+                  <div class="cmd-line">
+                    <span class="cmd-prompt" aria-hidden="true">$</span>
+                    <code class="cmd-text">curl -fsSL https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh | sh</code>
+                  </div>
+                  <div class="cmd-line">
+                    <span class="cmd-prompt" aria-hidden="true">$</span>
+                    <code class="cmd-text">vicuna serve --tailscale</code>
+                  </div>
                 </div>
-                <pre><code><span class="c"># install the headless server</span>
-curl -fsSL https://github.com/<wbr>anslwy/vicuna/releases/latest/<wbr>download/<span class="nowrap">install-cli.sh</span>&nbsp;|&nbsp;sh
-
-<span class="c"># serve over your private tailnet</span>
-vicuna serve --tailscale</code></pre>
+                <button class="copy-btn cmd-copy" type="button" data-copy="curl -fsSL https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh | sh
+vicuna serve --tailscale" aria-label="Copy headless server install commands">
+                  <svg class="i-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  <svg class="i-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -463,7 +471,6 @@ vicuna serve --tailscale</code></pre>
           <li><a href="#features">Features</a></li>
           <li><a href="#how">How it works</a></li>
           <li><a href="https://github.com/anslwy/vicuna/blob/main/README.md#architecture" target="_blank" rel="noopener">Architecture</a></li>
-          <li><a href="https://github.com/anslwy/vicuna/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener">Code signing policy</a></li>
         </ul>
       </div>
     </div>
