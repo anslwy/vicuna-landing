@@ -1903,6 +1903,3 @@ h2 {
 /* ---------- Brand / harness logos in chips ---------- */
 .chip.has-ico::before { display: none; }
 .chip-ico { width: 14px; height: 14px; flex: none; display: block; }
-@media (prefers-color-scheme: dark) {
-  .chip-ico[fill="#4A154B"] { fill: #E01E5A; }
-}
