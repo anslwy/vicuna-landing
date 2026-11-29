@@ -1903,3 +1903,6 @@ h2 {
 /* ---------- Brand / harness logos in chips ---------- */
 .chip.has-ico::before { display: none; }
 .chip-ico { width: 14px; height: 14px; flex: none; display: block; }
+
+.cmd-line-next { margin-top: .55rem; }
+.install-head { white-space: nowrap; }

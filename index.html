@@ -83,7 +83,7 @@
           </div>
 
           <div class="install-group">
-          <h2 class="install-head">Server <span>Headless · macOS &amp; Linux</span></h2>
+          <h2 class="install-head">Headless Server <span>macOS &amp; Linux</span></h2>
           <div class="installer">
             <div class="cmd">
               <div class="cmd-body">
@@ -91,8 +91,12 @@
                   <span class="cmd-prompt" aria-hidden="true">$</span>
                   <code class="cmd-text">curl -fsSL https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh | sh</code>
                 </div>
+                <div class="cmd-line cmd-line-next">
+                  <span class="cmd-prompt" aria-hidden="true">$</span>
+                  <code class="cmd-text">vicuna serve --tailscale</code>
+                </div>
               </div>
-              <button class="copy-btn cmd-copy" type="button" data-copy="curl -fsSL https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh | sh" aria-label="Copy server install command">
+              <button class="copy-btn cmd-copy" type="button" data-copy="curl -fsSL https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh | sh&#10;vicuna serve --tailscale" aria-label="Copy server install and start commands">
                 <svg class="i-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
                 <svg class="i-check" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
               </button>
