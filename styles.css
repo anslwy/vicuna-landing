@@ -1904,3 +1904,11 @@ h2 {
 .demo { padding: 8px 0 0; }
 .demo-frame { border: 1px solid var(--line, rgba(0,0,0,.1)); border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 20px 50px -24px rgba(0,0,0,.35); }
 .demo-frame video { display: block; width: 100%; height: auto; }
+
+.shot video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
