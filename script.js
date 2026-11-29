@@ -109,7 +109,7 @@
       });
 
       if (heroCommand) heroCommand.textContent = install.command;
-      if (heroPrompt) heroPrompt.textContent = install.prompt;
+      if (heroPrompt) heroPrompt.setAttribute("data-prompt", install.prompt);
 
       if (heroCopy) {
         heroCopy.setAttribute("data-copy", install.command);

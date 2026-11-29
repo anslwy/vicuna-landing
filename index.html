@@ -58,7 +58,7 @@
             <div class="cmd">
               <div class="cmd-body">
                 <div class="cmd-line">
-                  <span class="cmd-prompt" id="hero-prompt" aria-hidden="true">$</span>
+                  <span class="cmd-prompt" id="hero-prompt" data-prompt="$" aria-hidden="true"></span>
                   <code class="cmd-text" id="hero-command">curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh</code>
                 </div>
               </div>
@@ -88,11 +88,11 @@
             <div class="cmd">
               <div class="cmd-body">
                 <div class="cmd-line">
-                  <span class="cmd-prompt" aria-hidden="true">$</span>
+                  <span class="cmd-prompt" data-prompt="$" aria-hidden="true"></span>
                   <code class="cmd-text">curl -fsSL https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh | sh</code>
                 </div>
                 <div class="cmd-line cmd-line-next">
-                  <span class="cmd-prompt" aria-hidden="true">$</span>
+                  <span class="cmd-prompt" data-prompt="$" aria-hidden="true"></span>
                   <code class="cmd-text">vicuna serve --tailscale</code>
                 </div>
               </div>
@@ -298,7 +298,7 @@
                 <div><h3>Your server</h3><p class="node-sub">workstation · home lab · VPS</p></div>
               </div>
               <p class="node-text">The harnesses run here, with your own credentials and a persistent SQLite store.</p>
-              <div class="node-code"><span aria-hidden="true">$</span> vicuna serve --tailscale</div>
+              <div class="node-code"><span data-prompt="$" aria-hidden="true"></span> vicuna serve --tailscale</div>
               <div class="node-chips"><span>Claude Code</span><span>Codex</span><span>OpenCode</span><span>pi</span></div>
             </div>
           </div>
