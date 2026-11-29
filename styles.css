@@ -1906,3 +1906,8 @@ h2 {
 
 .cmd-line-next { margin-top: .55rem; }
 .install-head { white-space: nowrap; }
+.dl-text { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.dl-meta {
+  margin-top: 3px; font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .7rem; font-weight: 500; letter-spacing: .02em; opacity: .62;
+}

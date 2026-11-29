@@ -146,7 +146,10 @@
       document.querySelectorAll("[data-asset]").forEach(function (link) {
         const re = patterns[link.getAttribute("data-asset")];
         const hit = re && rel.assets.find(function (a) { return re.test(a.name); });
-        if (hit) link.href = hit.browser_download_url;
+        if (!hit) return;
+        link.href = hit.browser_download_url;
+        const meta = link.querySelector(".dl-meta");
+        if (meta) meta.textContent = rel.tag_name + " · " + (hit.size / 1e6).toFixed(1) + " MB";
       });
     })
     .catch(function () {});
