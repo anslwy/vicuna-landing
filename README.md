@@ -51,7 +51,7 @@ vicuna-landing/
 ## Design notes
 
 - Warm off-white canvas with an orange accent taken from the Vicuna app icon.
-- Sticky nav with version pill, anchor links, and a GitHub star button.
+- Sticky nav with anchor links and a GitHub star button.
 - Hero with a copyable terminal block, a macOS &amp; Linux / Windows segmented toggle, two CTAs, supported-harness chips, and a browser-chrome frame around the app screenshot.
 - Eight feature cards, one per product screenshot.
 - CSS-drawn architecture diagram: desktop app ↔ private Tailscale mesh ↔ server running harnesses, with Telegram/Discord bridges.

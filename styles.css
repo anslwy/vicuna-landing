@@ -274,18 +274,6 @@ li code {
   font-weight: 700;
 }
 
-.version-pill {
-  margin-left: 2px;
-  padding: 2px 7px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--panel);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.01em;
-}
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -1797,11 +1785,6 @@ h2 {
     font-size: 1rem;
   }
 
-  .version-pill {
-    font-size: 0.58rem;
-    padding: 2px 5px;
-  }
-
   .nav-star .long {
     display: none;
   }
@@ -1906,6 +1889,7 @@ h2 {
 
 .cmd-line-next { margin-top: .55rem; }
 .install-head { white-space: nowrap; }
+.dl-icon { width: 18px; height: 18px; flex: none; }
 .dl-text { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
 .dl-meta {
   margin-top: 3px; font-family: var(--font-mono, ui-monospace, monospace);
