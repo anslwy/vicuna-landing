@@ -88,13 +88,8 @@
         prompt: ">",
         script: "https://raw.githubusercontent.com/anslwy/vicuna/main/install.ps1",
         label: "Copy Windows install command"
-      },
-      server: {
-        command: "curl -fsSL https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh | sh",
-        prompt: "$",
-        script: "https://github.com/anslwy/vicuna/releases/latest/download/install-cli.sh",
-        label: "Copy headless server install command"
       }
+
     };
 
     const heroCommand = document.getElementById("hero-command");
@@ -123,6 +118,10 @@
       }
 
       if (heroScript) heroScript.href = install.script;
+
+      document.querySelectorAll("[data-dl-platform]").forEach(function (link) {
+        link.hidden = link.getAttribute("data-dl-platform") !== key;
+      });
     }
 
     platformButtons.forEach(function (button) {
@@ -131,6 +130,26 @@
       });
     });
   }
+
+  /* ---------- Direct downloads: point at the newest release's files ---------- */
+
+  fetch("https://api.github.com/repos/anslwy/vicuna/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      const patterns = {
+        "Vicuna_0.1.2_universal.dmg": /_universal\.dmg$/,
+        "Vicuna_0.1.2_amd64.deb": /_amd64\.deb$/,
+        "Vicuna_0.1.2_amd64.AppImage": /_amd64\.AppImage$/,
+        "Vicuna_0.1.2_x64-setup.exe": /_x64-setup\.exe$/
+      };
+      document.querySelectorAll("[data-asset]").forEach(function (link) {
+        const re = patterns[link.getAttribute("data-asset")];
+        const hit = re && rel.assets.find(function (a) { return re.test(a.name); });
+        if (hit) link.href = hit.browser_download_url;
+      });
+    })
+    .catch(function () {});
 
   /* ---------- Install tabs ---------- */
 
