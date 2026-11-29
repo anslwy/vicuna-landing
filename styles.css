@@ -1899,3 +1899,10 @@ h2 {
   border: 1px solid var(--line, #d9cfc3); border-radius: 10px; color: var(--muted, #8a7f74);
 }
 .hero-downloads .btn[hidden] { display: none !important; }
+
+/* ---------- Brand / harness logos in chips ---------- */
+.chip.has-ico::before { display: none; }
+.chip-ico { width: 14px; height: 14px; flex: none; display: block; }
+@media (prefers-color-scheme: dark) {
+  .chip-ico[fill="#4A154B"] { fill: #E01E5A; }
+}
