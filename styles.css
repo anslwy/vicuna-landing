@@ -274,18 +274,6 @@ li code {
   font-weight: 700;
 }
 
-.version-pill {
-  margin-left: 2px;
-  padding: 2px 7px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--panel);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.01em;
-}
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -1795,11 +1783,6 @@ h2 {
 
   .brand-name {
     font-size: 1rem;
-  }
-
-  .version-pill {
-    font-size: 0.58rem;
-    padding: 2px 5px;
   }
 
   .nav-star .long {
