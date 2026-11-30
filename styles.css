@@ -1912,3 +1912,10 @@ h2 {
   aspect-ratio: 16 / 9;
   object-fit: contain;
 }
+
+/* Lead network diagram in How it works */
+.lead-net { margin: 40px 0 8px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px; align-items: center; }
+.lead-net-text h3 { margin: 0 0 10px; font-size: 1.25rem; }
+.lead-net-text p { margin: 0 0 10px; color: var(--muted, #6b6258); }
+.lead-net img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line, #e2d7c7); border-radius: 14px; padding: 8px; box-sizing: border-box; }
+@media (max-width: 860px) { .lead-net { grid-template-columns: 1fr; gap: 16px; } }
