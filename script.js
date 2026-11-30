@@ -137,14 +137,20 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {
       if (!rel || !rel.assets) return;
+      /* Keyed by stable filename suffix, not by the versioned fallback filename,
+         so updating the HTML fallback release never disables this dynamic update. */
       const patterns = {
-        "Vicuna_0.1.2_universal.dmg": /_universal\.dmg$/,
-        "Vicuna_0.1.2_amd64.deb": /_amd64\.deb$/,
-        "Vicuna_0.1.2_amd64.AppImage": /_amd64\.AppImage$/,
-        "Vicuna_0.1.2_x64-setup.exe": /_x64-setup\.exe$/
+        "universal.dmg": /_universal\.dmg$/,
+        "amd64.deb": /_amd64\.deb$/,
+        "amd64.AppImage": /_amd64\.AppImage$/,
+        "x64-setup.exe": /_x64-setup\.exe$/
       };
       document.querySelectorAll("[data-asset]").forEach(function (link) {
-        const re = patterns[link.getAttribute("data-asset")];
+        const key = link.getAttribute("data-asset");
+        const suffix = Object.keys(patterns).find(function (name) {
+          return key === name || key.slice(-name.length) === name;
+        });
+        const re = suffix ? patterns[suffix] : null;
         const hit = re && rel.assets.find(function (a) { return re.test(a.name); });
         if (!hit) return;
         link.href = hit.browser_download_url;
