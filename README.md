@@ -80,4 +80,4 @@ Screenshots in `qa/`:
 - `desktop-dark-1280x900.png` — dark-mode check
 - `mobile-features-390x844.png`, `mobile-how-390x844.png`, `mobile-install-390x844.png` — section checks
 
-Vicuna is Apache-2.0. This landing page is part of the same project.
+Vicuna is MIT licensed. This landing page is part of the same project.
