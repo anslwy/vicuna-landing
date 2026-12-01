@@ -1,6 +1,6 @@
 # Vicuna landing page
 
-A static, single-page marketing site for [Vicuna](https://github.com/anslwy/vicuna) — the local-first desktop app and headless server for multi-harness coding agents.
+A static, single-page marketing site for [Vicuna](https://github.com/vicuna-app/vicuna) — the local-first desktop app and headless server for multi-harness coding agents.
 
 Plain HTML, CSS, and a small amount of vanilla JavaScript. **No build step, no framework, no CDN dependencies** (Google Fonts is the only optional external request; the page falls back to system fonts if it is unavailable).
 
@@ -55,7 +55,7 @@ vicuna-landing/
 - Hero with a copyable terminal block, a macOS &amp; Linux / Windows segmented toggle, two CTAs, supported-harness chips, and a browser-chrome frame around the app screenshot.
 - Eight feature cards, one per product screenshot.
 - CSS-drawn architecture diagram: desktop app ↔ private Tailscale mesh ↔ server running harnesses, with Telegram/Discord bridges.
-- Download .dmg, .exe and .deb buttons sit directly under the hero install command; all point at `https://github.com/anslwy/vicuna/releases/latest`.
+- Download .dmg, .exe and .deb buttons sit directly under the hero install command; all point at `https://github.com/vicuna-app/vicuna/releases/latest`.
 - Light and dark palettes selected automatically with `prefers-color-scheme`; no theme toggle or flash of the wrong theme.
 - Responsive down to 390 px wide; motion is reduced when `prefers-reduced-motion` is set.
 

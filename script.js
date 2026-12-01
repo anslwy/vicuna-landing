@@ -78,15 +78,15 @@
   if (installToggle) {
     const installs = {
       unix: {
-        command: "curl -fsSL https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh | sh",
+        command: "curl -fsSL https://raw.githubusercontent.com/vicuna-app/vicuna/main/install.sh | sh",
         prompt: "$",
-        script: "https://raw.githubusercontent.com/anslwy/vicuna/main/install.sh",
+        script: "https://raw.githubusercontent.com/vicuna-app/vicuna/main/install.sh",
         label: "Copy macOS and Linux install command"
       },
       windows: {
-        command: "irm https://raw.githubusercontent.com/anslwy/vicuna/main/install.ps1 | iex",
+        command: "irm https://raw.githubusercontent.com/vicuna-app/vicuna/main/install.ps1 | iex",
         prompt: ">",
-        script: "https://raw.githubusercontent.com/anslwy/vicuna/main/install.ps1",
+        script: "https://raw.githubusercontent.com/vicuna-app/vicuna/main/install.ps1",
         label: "Copy Windows install command"
       }
 
@@ -133,7 +133,7 @@
 
   /* ---------- Direct downloads: point at the newest release's files ---------- */
 
-  fetch("https://api.github.com/repos/anslwy/vicuna/releases/latest")
+  fetch("https://api.github.com/repos/vicuna-app/vicuna/releases/latest")
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {
       if (!rel || !rel.assets) return;
